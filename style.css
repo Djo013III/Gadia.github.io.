@@ -347,3 +347,75 @@ body {
 .modal-text p:last-child { margin-bottom: 0; }
 .subsection .sub-text p { margin: 0 0 10px; }
 .subsection .sub-text p:last-child { margin-bottom: 0; }
+
+/* ============================================================
+   ДОПОЛНЕНИЯ: картинки для статей, карточек, модалки, баннеров
+   Вставить в самый конец style.css (заменить прошлый блок
+   дополнений, если он уже был добавлен)
+   ============================================================ */
+
+/* --- картинка на карточке каталога --- */
+.card-poster img.card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* когда картинка загрузилась — прячем текст-заглушку под ней */
+.card-poster.has-image {
+  font-size: 0;
+}
+
+/* --- картинка в модальном окне --- */
+.modal-image {
+  display: none;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.modal-image img.modal-img {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+}
+.modal-thumbs {
+  display: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.modal-thumbs:not(:empty) {
+  display: flex;
+}
+.modal-thumbs img.modal-thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  opacity: 0.55;
+  border: 2px solid transparent;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+.modal-thumbs img.modal-thumb:hover { opacity: 1; }
+.modal-thumbs img.modal-thumb.active {
+  opacity: 1;
+  border-color: var(--accent);
+}
+
+/* --- картинка в статье раздела --- */
+.subsection img.sub-img {
+  display: block;
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+/* --- точки-индикаторы карусели в светлой теме --- */
+[data-theme="light"] .dot {
+  background: rgba(0, 0, 0, 0.2);
+}
